@@ -90,7 +90,7 @@ sites: the address and the legal links on the left, the UNESCO Memory of the
 World logo where a site has it, and the logos of CoreTrustSeal, CLARIN and the
 World Data System stacked on the right. Both page templates include it inside
 `<footer class="site-footer">`, and the themes built on this one inherit it. It
-is dark in both colour modes, like the header. `css/archive_footer.css` (the
+is dark in both colour modes, like the header. Its text and logos line up with the cards above: the left edge of the address is the left edge of the first card, and the logos end at the right edge of the last card (the 1084px page column plus 8px, or 8px below 1084px). `css/archive_footer.css` (the
 `archive-footer` library, attached by the partial) also replaces the fixed 500px
 height that `style.css` gives the footer.
 

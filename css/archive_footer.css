@@ -19,9 +19,13 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: start;
   gap: 2rem 3rem;
-  max-inline-size: 1084px; /* the width of the page above */
+  /* The footer lines up with the cards above it. A card's edge is the 1084px
+     page column's edge plus 8px: the column (.front-container) has 20px of
+     padding and the Bootstrap row inside it pulls 12px back. Below 1084px the
+     column is the window. */
+  max-inline-size: 1084px;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 0.5rem;
   color: #fff;
   font-size: 0.875rem;
   line-height: 1.5;
