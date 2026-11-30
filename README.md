@@ -64,6 +64,14 @@ card is only as tall as its own content: a card without a description has no
 room reserved for one. Pictures are 16:9 and at most 12rem high. The grid is
 three columns on the 1084px page, two on tablets and one on phones.
 
+When the site's front page (Site information) is a node, `page--front.html.twig`
+prints its title as the page heading above the content, and the node's body
+comes with `page.content`. The page title block is hidden on every node page,
+because the collection browser prints its own title there, so
+`tla_bootstrap_sass_preprocess_page()` gives the template the title as
+`front_title` (empty when the front page is not a node). The MPI theme's front
+page template prints it the same way.
+
 Hovering a card and reaching it with the keyboard (`:focus-visible` on the title
 link) give the same look: accent border, deeper shadow, lift, image zoom and an
 arrow nudge. The card state replaces the browser's focus ring. The lift, zoom,

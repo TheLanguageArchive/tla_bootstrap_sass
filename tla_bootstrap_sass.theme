@@ -216,6 +216,18 @@ function tla_bootstrap_sass_preprocess_page_title(array &$variables): void
 function tla_bootstrap_sass_preprocess_page(array &$variables): void
 {
   $variables['archive_footer'] = tla_bootstrap_sass_archive_footer();
+
+  // The title of the front page when that page is a node. The page title block
+  // is hidden on /node/* (its placement lists that path), so the front page
+  // template prints this itself. It is NULL when the front page is not a node,
+  // for instance the collection browser.
+  $variables['front_title'] = NULL;
+  if (!empty($variables['is_front'])) {
+    $node = \Drupal::routeMatch()->getParameter('node');
+    if ($node instanceof \Drupal\node\NodeInterface) {
+      $variables['front_title'] = $node->label();
+    }
+  }
 }
 
 /**

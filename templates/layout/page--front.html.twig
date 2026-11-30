@@ -157,6 +157,11 @@
                     {{ page.breadcrumb }}
                     <div class="row row-offcanvas row-offcanvas-left clearfix">
                       <main{{ content_attributes }}>
+                        {# The front page node's title. The page title block is hidden on nodes, so
+                           it is printed here; nothing when the front page is not a node. #}
+                        {% if front_title %}
+                        <h1 class="page-title front-page__title">{{ front_title }}</h1>
+                        {% endif %}
                         <section class="section">
                           <a href="#main-content" id="main-content" aria-label="Main content" tabindex="-1"></a>
                           {{ page.content }}
