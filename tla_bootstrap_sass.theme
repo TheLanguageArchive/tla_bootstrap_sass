@@ -285,3 +285,15 @@ function tla_bootstrap_sass_archive_footer(array $overrides = []): array
     . '/images/footer';
   return $footer;
 }
+
+/**
+ * Implements hook_theme_suggestions_menu_alter().
+ *
+ * Menus whose machine name starts with "tabs" are drawn as Bootstrap tabs.
+ */
+function tla_bootstrap_sass_theme_suggestions_menu_alter(array &$suggestions, array $variables) {
+  $menu_name = (string) ($variables['menu_name'] ?? '');
+  if (preg_match('/^tabs(?:[-_]|$)/', $menu_name)) {
+    $suggestions[] = 'menu__tabs';
+  }
+}
