@@ -80,16 +80,24 @@ reduced motion; the border and shadow change still shows then.
 
 ## Fonts and page headings
 
-There is no web font. The body font is Bootstrap's system font stack,
-`--bs-body-font-family` in `css/style.css`: `-apple-system`, `BlinkMacSystemFont`,
-"Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", then the generic
-sans-serif. The browser takes the first one the device has, so the page is set in
-San Francisco on a Mac, iPhone or iPad, in Segoe UI on Windows, in Roboto on
-Android and ChromeOS (and on Linux when it is installed), else Helvetica Neue,
-Arial or Noto Sans. Headings, card titles, forms and buttons inherit it; Font
-Awesome is used for icons only. All the archive themes use the same stack, so
-the fonts of the TLA and MPI front pages are the same. A different font would be
-set once, in `--bs-body-font-family`.
+No font is downloaded. `css/fonts.css` (in `global-styling`) sets one stack for
+every archive theme, in `--flat-font-sans` (which `--bs-body-font-family` and
+`--bs-font-sans-serif` use): `Arial, "Liberation Sans", Arimo, Helvetica,
+sans-serif`, then the emoji fonts. Arial is installed on Windows, macOS and iOS;
+Liberation Sans (Linux) and Arimo (ChromeOS) are made to replace it and have the
+same glyph widths, so a page looks the same and breaks its lines in the same
+places on those platforms. Android maps the name Arial to Roboto, a similar
+sans-serif. Arial also covers what a language archive needs: the whole IPA block,
+the tone letters, the modifier letters, the combining diacritics and the phonetic
+extensions (checked on the macOS Arial; the system font that the theme used
+before lacks the tone letters and about half of the combining marks). A character
+no font in the stack has comes from the system's own fallback.
+
+Arial has a regular and a bold weight, so a weight of 500 shows as regular and
+600 and up as bold, on every platform that has it (Roboto on Android has more
+weights). The same stack is set for the tooltips and popovers (style.css names
+its own) and for the collection browser, whose wrapper in flat_browser names a
+system-ui stack of its own. To change the font, change `--flat-font-sans` once.
 
 `css/headings.css` (in `global-styling`) sets the title of a page: the page title
 block and the node set as the front page (`h1.front-page__title`). It is 36px at

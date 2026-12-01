@@ -1,0 +1,40 @@
+/* The font of every archive theme.
+ *
+ * One stack for the whole site, so that a page looks the same on every platform
+ * and the line breaks fall in the same places: Arial, and the fonts made to
+ * replace it. No font is downloaded.
+ *
+ *   Arial            Windows, macOS, iOS. Android maps the name to Roboto, a
+ *                    similar sans-serif.
+ *   Liberation Sans  Linux (most distributions install it). Same glyph widths
+ *                    as Arial, so text breaks in the same places.
+ *   Arimo            ChromeOS. The same design as Liberation Sans.
+ *   Helvetica        what is left on a system with none of the above.
+ *
+ * Arial also has the characters a language archive needs: the whole IPA block,
+ * the tone letters, the modifier letters, the combining diacritics and the
+ * phonetic extensions. A character no font in the stack has comes from the
+ * system's own fallback, as before. The emoji fonts at the end keep emoji from
+ * falling back to a text face.
+ *
+ * Arial has a regular and a bold weight. A weight of 500 shows as regular and
+ * 600 and up as bold, on every platform that has Arial.
+ *
+ * Bootstrap's own variables are set here (style.css declares them with the
+ * system-ui stack), and so are the places that name a stack of their own: the
+ * tooltips and popovers in style.css and the collection browser's wrapper in
+ * flat_browser. Everything else inherits from <body>.
+ */
+
+:root {
+  --flat-font-sans: Arial, "Liberation Sans", Arimo, Helvetica, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --bs-font-sans-serif: var(--flat-font-sans);
+  --bs-body-font-family: var(--flat-font-sans);
+}
+
+.tooltip,
+.popover,
+body .collection-browser-wrapper {
+  font-family: var(--bs-body-font-family);
+}
