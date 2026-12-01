@@ -40,7 +40,7 @@ body.dark-mode .front-page__content a:not(.category__link):is(:hover, :focus-vis
   margin-inline-start: auto;
   padding: 0;
   background-color: var(--flat-color-surface-raised, #fff);
-  color: var(--flat-color-text, #111827);
+  color: var(--flat-color-text, #2a3340);
   border: 1px solid var(--flat-color-border-strong, #d2dbe4);
   border-radius: var(--flat-radius-control, 8px);
   box-shadow: var(--flat-shadow-subtle, 0 1px 2px rgb(0 0 0 / 0.05));

@@ -47,10 +47,20 @@
   margin-block-end: 2rem;
 }
 
+/* The text colour is set on the whole body, not only on p and li, so a text in
+   a plain div or a table cell is not the darker page default. Headings in the
+   text use the heading colour. */
+.front-container .front-page__content .node .field--name-body {
+  color: var(--flat-color-text-subtle, #4b5563);
+}
+
+.front-container .front-page__content .node .field--name-body :is(h2, h3, h4, h5, h6) {
+  color: var(--flat-color-text, #2a3340);
+}
+
 .front-container .front-page__content .node .field--name-body :is(p, li) {
   font-size: 1.05rem;
   line-height: 1.6;
-  color: var(--flat-color-text-subtle, #4b5563);
 }
 
 .front-container .front-page__content .node .field--name-body > :last-child {

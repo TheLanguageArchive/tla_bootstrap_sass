@@ -143,7 +143,25 @@ not touched.
 
 The text of the front page node (`.front-page__content` in
 `css/front_page.css`) is set the same in the TLA and the MPI front page: 1.05rem,
-the subtle text colour, the full width of `<main>`.
+the subtle text colour on the whole body (not only on `p` and `li`), headings in
+it in the heading colour, the full width of `<main>`.
+
+### Text colours
+
+Three colours make up the text of a page, all in light mode:
+
+| Where | Colour | Defined in |
+| --- | --- | --- |
+| Page title, group headings, headings in the front page text, FLAT components | `#2a3340` (`--flat-color-text`) | `css/flat_design_tokens.css` |
+| Paragraphs and card text of the front pages | `#4b5563` (`--flat-color-text-subtle`) | `css/flat_design_tokens.css` |
+| Everything else (the page default) | `#3c3c3c` | `css/style.css`, `body` |
+
+`--flat-color-text` was `#111827`, which reads as black next to the page default;
+it is the one to change if headings look too strong or too weak. The FLAT browser,
+the deposit module and the map read their own copy, `--fb-text-main`, which the
+same file now points at the token (the modules' own stylesheets say `#111827`).
+Dark mode has its own values and is not affected. The themes built on this one
+(MPI, portal) inherit all of it.
 
 ## Header on small screens
 

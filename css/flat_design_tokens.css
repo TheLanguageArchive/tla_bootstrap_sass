@@ -13,7 +13,15 @@
   --flat-color-surface-raised: #ffffff;
   --flat-color-border: #e6ebf0;
   --flat-color-border-strong: #d2dbe4;
-  --flat-color-text: #111827;
+  /* The text colour of headings and of the FLAT components. It was #111827, which
+     reads as black on white; this is a softer dark with the same blue-grey tint
+     (12.5:1 on white). The body text of the pages is the Bootstrap body colour
+     (#3c3c3c, style.css) and the front page paragraphs --flat-color-text-subtle. */
+  --flat-color-text: #2a3340;
+  /* The FLAT browser, the deposit module and the map keep their own copy of the
+     text colour (--fb-text-main, #111827 in their stylesheets); follow the token.
+     body.dark-mode sets its own, which has more specificity than :root. */
+  --fb-text-main: var(--flat-color-text);
   --flat-color-text-muted: #6b7280;
   --flat-color-text-subtle: #4b5563;
   --flat-color-accent: #084c7c;

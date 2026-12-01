@@ -36,7 +36,7 @@
   font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
   font-weight: 700;
   line-height: 1.2;
-  color: var(--flat-color-text, #111827);
+  color: var(--flat-color-text, #2a3340);
   text-wrap: balance;
 }
 
