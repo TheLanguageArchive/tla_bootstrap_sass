@@ -4,11 +4,18 @@
  * Renders a menu as Bootstrap tabs.
  *
  * Used for every menu whose machine name starts with "tabs". Place the menu's
- * block in the content region above the page text; the active tab follows the
- * page being viewed.
+ * block in the content region above the page text. The tabs appear only on
+ * pages that are one of the menu's links, and the page being viewed is the
+ * active tab.
  */
 #}
-{% if items %}
+{% set on_a_tab = false %}
+{% for item in items %}
+  {% if item.in_active_trail %}
+    {% set on_a_tab = true %}
+  {% endif %}
+{% endfor %}
+{% if on_a_tab %}
   <ul{{ attributes.addClass('nav', 'nav-tabs', 'flat-menu-tabs') }}>
     {% for item in items %}
       {% set active = item.in_active_trail %}
