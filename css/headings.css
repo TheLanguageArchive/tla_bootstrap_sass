@@ -1,0 +1,54 @@
+/* Page headings, the same in every archive theme.
+ *
+ * The title of a page (the page title block, and the node set as the front
+ * page) is set the same way in tla_bootstrap_sass and in the themes built on
+ * it: weight 700, a size that follows the window, the text colour of the
+ * design tokens, and a short two-colour bar under it. The font itself is the
+ * body font (Bootstrap's system font stack, see README), so nothing is set for
+ * it here.
+ *
+ * Only the bar's colours differ per theme. A theme sets
+ *   --flat-heading-rule-1   the first 70% of the bar
+ *   --flat-heading-rule-2   the last 30%
+ * (also in dark mode); the defaults below are the TLA's blues.
+ *
+ * The page title block is the account pages' title as well (log in, register).
+ * Their own, more specific rules in style.css keep the smaller size and the
+ * margins there.
+ */
+
+:root,
+[data-bs-theme="light"] {
+  --flat-heading-rule-1: var(--flat-color-accent);
+  --flat-heading-rule-2: #5a9fd4;
+}
+
+body.dark-mode,
+[data-bs-theme="dark"] {
+  --flat-heading-rule-1: var(--flat-color-accent);
+  --flat-heading-rule-2: #bae6fd;
+}
+
+:is(#block-tla-bootstrap-sass-pagetitle h1, h1.front-page__title) {
+  margin: 0.25rem 0 1.25rem;
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--flat-color-text, #111827);
+  text-wrap: balance;
+}
+
+/* The bar. */
+:is(#block-tla-bootstrap-sass-pagetitle h1, h1.front-page__title)::after {
+  content: "";
+  display: block;
+  inline-size: 3.5rem;
+  block-size: 4px;
+  margin-block-start: 0.75rem;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--flat-heading-rule-1) 0 70%,
+    var(--flat-heading-rule-2) 70% 100%
+  );
+}

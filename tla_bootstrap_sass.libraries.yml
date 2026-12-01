@@ -7,6 +7,10 @@ global-styling:
       css/style.css: {}
       css/flat_design_tokens.css: {}
       css/flat_browser_overrides.css: {}
+    # The theme group sorts after `component`, so the shared page headings
+    # override the heading rules in style.css.
+    theme:
+      css/headings.css: {}
   dependencies:
     - core/jquery
     - core/drupal

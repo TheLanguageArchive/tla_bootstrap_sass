@@ -11,6 +11,24 @@
  * hover shadow needs a dark variant, below.
  */
 
+/* The front page node (Site information, front page): the text above the
+   cards. The TLA and MPI front pages print it the same way. Other front pages,
+   such as the collection browser, have no node in this section. The text runs
+   the full width of <main>. */
+.front-container .front-page__content .node {
+  margin-block-end: 2rem;
+}
+
+.front-container .front-page__content .node .field--name-body :is(p, li) {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--flat-color-text-subtle, #4b5563);
+}
+
+.front-container .front-page__content .node .field--name-body > :last-child {
+  margin-block-end: 0;
+}
+
 .front-container section.category {
   --category-gap: clamp(1rem, 2.5vw, 1.75rem);
   --category-radius: 0.875rem;

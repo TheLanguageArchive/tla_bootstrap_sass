@@ -78,6 +78,34 @@ arrow nudge. The card state replaces the browser's focus ring. The lift, zoom,
 arrow nudge and the scroll-in fade only run when the visitor has not asked for
 reduced motion; the border and shadow change still shows then.
 
+## Fonts and page headings
+
+There is no web font. The body font is Bootstrap's system font stack,
+`--bs-body-font-family` in `css/style.css`: `-apple-system`, `BlinkMacSystemFont`,
+"Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", then the generic
+sans-serif. The browser takes the first one the device has, so the page is set in
+San Francisco on a Mac, iPhone or iPad, in Segoe UI on Windows, in Roboto on
+Android and ChromeOS (and on Linux when it is installed), else Helvetica Neue,
+Arial or Noto Sans. Headings, card titles, forms and buttons inherit it; Font
+Awesome is used for icons only. All the archive themes use the same stack, so
+the fonts of the TLA and MPI front pages are the same. A different font would be
+set once, in `--bs-body-font-family`.
+
+`css/headings.css` (in `global-styling`) sets the title of a page: the page title
+block and the node set as the front page (`h1.front-page__title`). It is 36px at
+full width (`clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem)`), weight 700, in the text
+colour of the design tokens, with a 3.5rem bar under it: the first 70% in
+`--flat-heading-rule-1`, the last 30% in `--flat-heading-rule-2`. A theme built on
+this one sets those two tokens, for light and dark mode (here the accent blue and
+a lighter blue; MPI uses green and orange, the portal blue and green). The account
+pages (log in, register, password) keep the smaller size and the margins that
+`css/style.css` gives them. The collection browser prints its own title and is
+not touched.
+
+The text of the front page node (`.front-page__content` in
+`css/front_page.css`) is set the same in the TLA and the MPI front page: 1.05rem,
+the subtle text colour, the full width of `<main>`.
+
 ## Header on small screens
 
 Below the md breakpoint (768px) the header shows a hamburger, and the user menu
