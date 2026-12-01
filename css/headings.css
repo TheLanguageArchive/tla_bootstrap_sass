@@ -17,14 +17,16 @@
  * margins there.
  */
 
-:root,
-[data-bs-theme="light"] {
+/* :where() gives these defaults no specificity. A theme built on this one sets
+   the same variables in its own stylesheet, and Drupal does not load that
+   stylesheet after this one (mpi_palette.css comes before it), so the defaults
+   must lose to the theme's values whatever the order. */
+:where(:root, [data-bs-theme="light"]) {
   --flat-heading-rule-1: var(--flat-color-accent);
   --flat-heading-rule-2: #5a9fd4;
 }
 
-body.dark-mode,
-[data-bs-theme="dark"] {
+:where(body.dark-mode, [data-bs-theme="dark"]) {
   --flat-heading-rule-1: var(--flat-color-accent);
   --flat-heading-rule-2: #bae6fd;
 }

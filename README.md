@@ -105,7 +105,10 @@ full width (`clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem)`), weight 700, in the text
 colour of the design tokens, with a 3.5rem bar under it: the first 70% in
 `--flat-heading-rule-1`, the last 30% in `--flat-heading-rule-2`. A theme built on
 this one sets those two tokens, for light and dark mode (here the accent blue and
-a lighter blue; MPI uses green and orange, the portal blue and green). The account
+a lighter blue; MPI uses green and orange, the portal blue and green). The defaults here have no
+specificity (`:where()`), because Drupal loads a sub-theme's palette stylesheet
+*before* this theme's own `theme`-group files, so a default with ordinary
+specificity would override the sub-theme's value. The account
 pages (log in, register, password) keep the smaller size and the margins that
 `css/style.css` gives them. The collection browser prints its own title and is
 not touched.
