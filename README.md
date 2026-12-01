@@ -198,6 +198,16 @@ logo. A theme built on this one calls the function again from its own
 heading line, the first two links and the UNESCO logo. The logos are in
 `images/footer`.
 
+The UNESCO logo is `unesco-memory-of-the-world-transparent.png`. The first copy
+had the footer's old grey (`#333`) painted into it, as the field behind the
+lettering and inside the box with the swirl, which showed as a grey panel on the
+darker footer of dark mode. In this copy that grey is transparent: the white
+lettering and swirl are white with an alpha channel (a pixel that was a blend of
+white and `#333` is white with the matching opacity), and the white banner with
+the temple and the black outlines keep their pixels. It therefore works on any
+dark footer colour. The file has a new name because nginx serves images with
+`expires max`, so a browser would keep the old picture under the old name.
+
 The links are paths below the site's own base path (`/mpi/privacy-policy` on the
 site at `/mpi`). The pages are content: create nodes with the aliases
 `mission`, `people`, `privacy-policy` and `terms-of-use`, or the links lead to a
