@@ -5,11 +5,39 @@
  * they can stay in the compiled stylesheet untouched.
  *
  * Colours, radii and borders come from the shared --flat-* tokens in
- * flat_design_tokens.css. The collection browser's sun/moon toggle puts
+ * flat_design_tokens.css. The sun/moon switch (the collection browser's, or the
+ * one in the row above the page content, see css/dark_mode.css) puts
  * body.dark-mode on the page, which darkens the page background and switches
  * those tokens, so the cards follow it without any rules of their own. Only the
  * hover shadow needs a dark variant, below.
  */
+
+/* The row with the page title and the light/dark switch
+   (templates/layout/dark-mode-toggle.html.twig): the title takes the room, the
+   switch sits at the right end, level with the first line of the title. The
+   script hides the switch where the page has the collection browser's own, and
+   then the row is empty. */
+.front-container .front-page__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.front-container .front-page__head > .front-page__title {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.front-container .front-page__head > .front-theme-toggle {
+  margin-block-start: 0.25rem;
+}
+
+/* A front page without a title (it is not a node) keeps the switch off the
+   content below it. */
+.front-container .front-page__head:not(:has(.front-page__title)) > .front-theme-toggle:not([hidden]) {
+  margin-block-end: 1.25rem;
+}
 
 /* The front page node (Site information, front page): the text above the
    cards. The TLA and MPI front pages print it the same way. Other front pages,

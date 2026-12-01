@@ -3,7 +3,9 @@
  * The footer is the dark bar the archive sites have always had: the address and
  * the legal links on the left, the UNESCO logo where a site has it, and the
  * logos of the bodies that vouch for the archive stacked on the right. It stays
- * dark in both colour modes, like the header.
+ * dark in both colour modes, like the header. The dark grey of the light mode
+ * (#333, neutral) sits badly under the blue-greys of the dark mode, so there the
+ * footer has a deeper shade of those.
  *
  * style.css gives the footer a fixed height of 500px, left from when the region
  * was empty; it grows with its content here.
@@ -12,6 +14,14 @@
 .site-footer {
   height: auto;
   padding: 2.25rem 0 2.5rem;
+}
+
+/* Dark mode: darker than the page (#171c22) and the cards (#202933), the same
+ * blue-grey family, and a hairline in the border colour where it meets the page.
+ * style.css sets the footer's colour with !important, so this needs it too. */
+body.dark-mode .site-footer {
+  background: #10151a !important;
+  border-block-start: 1px solid var(--flat-color-border);
 }
 
 .archive-footer {

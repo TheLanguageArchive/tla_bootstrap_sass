@@ -25,6 +25,21 @@ front-page:
     theme:
       css/front_page.css: {}
 
+# The light/dark switch of the front pages and what dark mode needs on a page
+# without the collection browser; attached from
+# templates/layout/dark-mode-toggle.html.twig. The choice is stored under the
+# collection browser's own key, so the two agree.
+dark-mode:
+  version: 1.0.0
+  js:
+    js/dark_mode.js: {}
+  css:
+    theme:
+      css/dark_mode.css: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
 # Footer of the archive sites; attached from
 # templates/layout/archive-footer.html.twig. Used by this theme and the themes
 # built on it. The `theme` group overrides the fixed footer height in style.css.

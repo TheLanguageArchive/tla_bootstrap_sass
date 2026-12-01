@@ -1,0 +1,25 @@
+{#
+/**
+ * @file
+ * The light/dark switch of the front pages.
+ *
+ * The collection browser has a switch of its own, but its JavaScript is not on
+ * a front page that is a node or the portal's choice page. This one does the
+ * same: it puts body.dark-mode on the page and keeps the choice in the browser's
+ * localStorage under the key the collection browser uses (fb-theme), so a choice
+ * made here is the one the browser opens with, and the other way round.
+ *
+ * The button is hidden until js/dark_mode.js shows it, so a visitor without
+ * JavaScript never sees a switch that does nothing. The script leaves it hidden
+ * when the page has the collection browser's switch, which then does the work.
+ *
+ * Included by the front page templates of the archive themes, in the row with
+ * the page title (the TLA and MPI front pages) or beside the logo (the portal).
+ * The icons are the browser's (a moon in light mode, a sun in dark mode).
+ */
+#}
+{{ attach_library('tla_bootstrap_sass/dark-mode') }}
+<button type="button" class="front-theme-toggle" aria-pressed="false" title="{{ 'Dark mode'|t }}" aria-label="{{ 'Dark mode'|t }}" hidden>
+  <svg class="front-theme-toggle__icon front-theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+  <svg class="front-theme-toggle__icon front-theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+</button>

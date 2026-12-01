@@ -56,9 +56,10 @@ The styling is in `css/front_page.css`, attached to the front page only through
 the `front-page` library. It sits in the `theme` CSS group so it loads after
 `style.css` and overrides the older fixed-width `.category` rules there, which
 can stay as they are. The cards use the shared `--flat-*` tokens, so they follow
-the collection browser's sun/moon toggle (`body.dark-mode`), which also darkens
-the page background; header and footer keep their colours. In dark mode they
-use the raised surface so they stand out from the page. Every row of the grid is
+the sun/moon switch (`body.dark-mode`, see Dark mode of the front pages), which
+also darkens the page background; the header keeps its colours and the footer has
+its own dark shade. In dark mode the cards use the raised surface so they stand
+out from the page. Every row of the grid is
 as tall as its tallest card, so all cards in a block are the same height, and a
 card is only as tall as its own content: a card without a description has no
 room reserved for one. Pictures are 16:9 and at most 12rem high. The grid is
@@ -71,6 +72,33 @@ because the collection browser prints its own title there, so
 `tla_bootstrap_sass_preprocess_page()` gives the template the title as
 `front_title` (empty when the front page is not a node). The MPI theme's front
 page template prints it the same way.
+
+### Dark mode of the front pages
+
+The collection browser has a sun/moon switch, but its script is not on a front
+page that is a node, so there the page used to be light only. The front page
+templates now include `templates/layout/dark-mode-toggle.html.twig`: a button at
+the right end of the row with the page title (`.front-page__head`). It attaches
+the `dark-mode` library:
+
+- `js/dark_mode.js` puts `body.dark-mode` on the page and keeps the choice in
+  `localStorage` under `fb-theme`, the key the browser uses, with the same values
+  (`dark`, `light`). A choice made on the front page is what the browser opens
+  with and the other way round, and another open tab follows. Nothing stored
+  means light; the operating system's setting is not read, as in the browser.
+  It applies the stored choice when the script loads at the end of `<body>`, so
+  a dark visitor can see the light page for a moment, as in the browser.
+- `css/dark_mode.css` is what the browser's stylesheet does for the page itself
+  (surface, text colour, links in the text, `color-scheme`) and the look of the
+  button. The cards, the title and the node's text read the shared `--flat-*`
+  tokens and need nothing more. It is loaded only with the switch, so other
+  pages are not affected.
+- The button is `hidden` until the script shows it, so without JavaScript there
+  is no switch that does nothing. The script leaves it hidden when the page has
+  the browser's own switch (`#v-fb-dark-toggle`, for example a front page that is
+  the collection browser), which then does the job; the row is then empty.
+
+Pages that are not front pages have no switch of their own, only the browser's.
 
 Hovering a card and reaching it with the keyboard (`:focus-visible` on the title
 link) give the same look: accent border, deeper shadow, lift, image zoom and an
@@ -137,7 +165,10 @@ sites: the address and the legal links on the left, the UNESCO Memory of the
 World logo where a site has it, and the logos of CoreTrustSeal, CLARIN and the
 World Data System stacked on the right. Both page templates include it inside
 `<footer class="site-footer">`, and the themes built on this one inherit it. It
-is dark in both colour modes, like the header. Its text and logos line up with the cards above: the left edge of the address is the left edge of the first card, and the logos end at the right edge of the last card (the 1084px page column plus 8px, or 8px below 1084px). `css/archive_footer.css` (the
+is dark in both colour modes, like the header. In dark mode it is `#10151a`, a
+shade deeper than the page (`#171c22`) and in the same blue-grey family, with a
+hairline in the border colour at the top; the neutral `#333` of the light mode
+sat badly under those greys. Its text and logos line up with the cards above: the left edge of the address is the left edge of the first card, and the logos end at the right edge of the last card (the 1084px page column plus 8px, or 8px below 1084px). `css/archive_footer.css` (the
 `archive-footer` library, attached by the partial) also replaces the fixed 500px
 height that `style.css` gives the footer.
 

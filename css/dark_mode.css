@@ -1,0 +1,86 @@
+/* Dark mode of the front pages (library `dark-mode`).
+ *
+ * The collection browser's stylesheet darkens the page when body.dark-mode is
+ * set, but a front page that is a node, or the portal's choice page, does not
+ * load it. What it does for the page itself is here: the page surface, the text
+ * and the links. The cards, the headings and the text of the front page node
+ * read the shared --flat-* tokens, which flat_design_tokens.css switches on
+ * body.dark-mode, so they need nothing more. The header keeps its colours in
+ * both modes; the footer has its own dark shade (archive_footer.css).
+ *
+ * Loaded only with the switch (templates/layout/dark-mode-toggle.html.twig), so
+ * it changes no other page.
+ */
+
+body.dark-mode {
+  background-color: var(--flat-color-surface);
+  color: var(--flat-color-text);
+  /* Scrollbars and form controls in their dark form. */
+  color-scheme: dark;
+}
+
+/* Links in the text of the page; the cards colour their own title link. */
+body.dark-mode .front-page__content a:not(.category__link) {
+  color: var(--flat-color-accent);
+}
+
+body.dark-mode .front-page__content a:not(.category__link):is(:hover, :focus-visible) {
+  color: var(--flat-color-accent-hover);
+}
+
+/* The switch ------------------------------------------------------------------ */
+
+.front-theme-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  margin-inline-start: auto;
+  padding: 0;
+  background-color: var(--flat-color-surface-raised, #fff);
+  color: var(--flat-color-text, #111827);
+  border: 1px solid var(--flat-color-border-strong, #d2dbe4);
+  border-radius: var(--flat-radius-control, 8px);
+  box-shadow: var(--flat-shadow-subtle, 0 1px 2px rgb(0 0 0 / 0.05));
+  cursor: pointer;
+  transition: var(--flat-transition, none);
+}
+
+/* A class's display beats the UA's [hidden], which the script lifts. */
+.front-theme-toggle[hidden] {
+  display: none;
+}
+
+.front-theme-toggle:hover {
+  background-color: var(--flat-color-surface-muted, #f5f7fa);
+  border-color: var(--flat-color-accent);
+}
+
+.front-theme-toggle:focus-visible {
+  outline: 2px solid var(--flat-color-accent);
+  outline-offset: 2px;
+}
+
+.front-theme-toggle__icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+/* A moon in light mode (go dark), a sun in dark mode (go light), as in the
+   collection browser. */
+.front-theme-toggle__icon--sun,
+body.dark-mode .front-theme-toggle__icon--moon {
+  display: none;
+}
+
+body.dark-mode .front-theme-toggle__icon--sun {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .front-theme-toggle {
+    transition: none;
+  }
+}
