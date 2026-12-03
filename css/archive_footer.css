@@ -18,10 +18,33 @@
 
 /* Dark mode: darker than the page (#171c22) and the cards (#202933), the same
  * blue-grey family, and a hairline in the border colour where it meets the page.
+ * The hairline is an inset shadow, not a border: a border adds 1px to the height
+ * of the footer and moves its content down by 1px when the mode is switched.
  * style.css sets the footer's colour with !important, so this needs it too. */
 body.dark-mode .site-footer {
   background: #10151a !important;
-  border-block-start: 1px solid var(--flat-color-border);
+  box-shadow: inset 0 1px 0 var(--flat-color-border);
+}
+
+/* The footer is the last thing on a page. When the page is shorter than the
+ * window, what is below the footer is the canvas, which took the colour of the
+ * body (white, or the dark surface), so a white or grey strip showed under the
+ * footer. The canvas is now the colour of the footer and the body keeps its
+ * own, so the strip is a continuation of the footer. A background on <html>
+ * stops the body's from filling the canvas, so the body's has to be explicit
+ * (style.css gives it white; dark mode is the surface colour of the tokens, as
+ * in the collection browser and in dark_mode.css). :has() picks the dark footer
+ * colour; a browser without it keeps the light one under a dark page. */
+html {
+  background-color: #333333;
+}
+
+html:has(body.dark-mode) {
+  background-color: #10151a;
+}
+
+body.dark-mode {
+  background-color: var(--flat-color-surface);
 }
 
 .archive-footer {

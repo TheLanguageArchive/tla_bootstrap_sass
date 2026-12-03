@@ -185,10 +185,21 @@ World Data System stacked on the right. Both page templates include it inside
 `<footer class="site-footer">`, and the themes built on this one inherit it. It
 is dark in both colour modes, like the header. In dark mode it is `#10151a`, a
 shade deeper than the page (`#171c22`) and in the same blue-grey family, with a
-hairline in the border colour at the top; the neutral `#333` of the light mode
-sat badly under those greys. Its text and logos line up with the cards above: the left edge of the address is the left edge of the first card, and the logos end at the right edge of the last card (the 1084px page column plus 8px, or 8px below 1084px). `css/archive_footer.css` (the
+hairline in the border colour at the top (an inset shadow, not a border: a border
+would make the footer 1px higher in dark mode and move its content down by 1px
+when the mode is switched); the neutral `#333` of the light mode sat badly under
+those greys. Its text and logos line up with the cards above: the left edge of the address is the left edge of the first card, and the logos end at the right edge of the last card (the 1084px page column plus 8px, or 8px below 1084px). `css/archive_footer.css` (the
 `archive-footer` library, attached by the partial) also replaces the fixed 500px
 height that `style.css` gives the footer.
+
+On a page shorter than the window the footer is not at the bottom of the window,
+and what is below it is the canvas. That used to take the colour of the body
+(white, or the dark surface), so a white or grey strip showed under the footer.
+`css/archive_footer.css` now gives `<html>` the colour of the footer (`#333`, or
+`#10151a` in dark mode, found with `html:has(body.dark-mode)`) and gives the body
+its own colour explicitly, because a background on `<html>` stops the body's from
+filling the canvas. The strip is then a continuation of the footer. A browser
+without `:has()` keeps `#333` under a dark page.
 
 What goes in it comes from `tla_bootstrap_sass_archive_footer()`, called from
 `tla_bootstrap_sass_preprocess_page()`. The defaults are The Language Archive's:
