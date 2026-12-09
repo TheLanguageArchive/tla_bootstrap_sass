@@ -25,6 +25,14 @@ front-page:
     theme:
       css/front_page.css: {}
 
+# Basic pages; attached from templates/content/node--page--full.html.twig. The
+# `theme` group sorts after `component`, so it overrides style.css.
+basic-page:
+  version: 1.0.0
+  css:
+    theme:
+      css/basic_page.css: {}
+
 # The light/dark switch of the front pages and what dark mode needs on a page
 # without the collection browser; attached from
 # templates/layout/dark-mode-toggle.html.twig. The choice is stored under the

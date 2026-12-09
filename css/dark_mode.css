@@ -8,8 +8,9 @@
  * body.dark-mode, so they need nothing more. The header keeps its colours in
  * both modes; the footer has its own dark shade (archive_footer.css).
  *
- * Loaded only with the switch (templates/layout/dark-mode-toggle.html.twig), so
- * it changes no other page.
+ * Loaded with the switch (templates/layout/dark-mode-toggle.html.twig) and on
+ * the login, password and two-factor pages (TLA_BOOTSTRAP_SASS_ACCOUNT_ROUTES in
+ * the .theme file), so it changes no other page.
  */
 
 body.dark-mode {
@@ -83,4 +84,128 @@ body.dark-mode .front-theme-toggle__icon--sun {
   .front-theme-toggle {
     transition: none;
   }
+}
+
+/* The login, password and two-factor pages ---------------------------------- */
+
+/* The login card; the two-factor card (flat_account_security) colours itself
+   from the same tokens. */
+body.dark-mode .flat-login-panel {
+  background-color: var(--flat-color-surface-raised);
+  border-color: var(--flat-color-border);
+}
+
+/* The logos are dark on a transparent background: a light plate behind them. */
+body.dark-mode .flat-login-panel__branding {
+  padding: 0.75rem;
+  background-color: #fff;
+  border-radius: var(--flat-radius-card, 8px);
+}
+
+/* The dark line icons before the field labels. */
+body.dark-mode main :is(.form-item-name, .form-type-password, .form-type-email, .form-item-user-picture-0) label::before {
+  filter: invert(1);
+}
+
+body.dark-mode main a:not(.btn):not(.nav-link) {
+  color: var(--flat-color-accent);
+}
+
+body.dark-mode main a:not(.btn):not(.nav-link):is(:hover, :focus-visible) {
+  color: var(--flat-color-accent-hover);
+}
+
+body.dark-mode main :is(.description, .form-text, small) {
+  color: var(--flat-color-text-muted);
+}
+
+body.dark-mode main .form-control {
+  background-color: var(--flat-color-control);
+  border-color: var(--flat-color-control-border);
+  color: var(--flat-color-text);
+}
+
+body.dark-mode main .form-control:hover {
+  border-color: var(--flat-color-control-border-hover);
+}
+
+body.dark-mode main .form-control:focus {
+  background-color: var(--flat-color-control);
+  border-color: var(--flat-color-accent);
+  box-shadow: 0 0 0 0.2rem var(--flat-color-focus);
+  color: var(--flat-color-text);
+}
+
+/* The light blue primary button of flat_browser_overrides.css, in dark. Its
+   other buttons follow the dark --bs-gray-* values by themselves. */
+body.dark-mode main .btn-primary {
+  background-color: var(--flat-color-accent-subtle) !important;
+  border-color: var(--flat-color-accent) !important;
+  color: var(--flat-color-accent) !important;
+}
+
+body.dark-mode main .btn-primary:hover {
+  border-color: var(--flat-color-accent-hover) !important;
+  color: var(--flat-color-accent-hover) !important;
+}
+
+body.dark-mode main details {
+  border-color: var(--flat-color-border);
+  background-color: transparent;
+}
+
+body.dark-mode main details > summary {
+  color: var(--flat-color-text);
+}
+
+/* The tabs above an account page (View, Edit, TFA). */
+body.dark-mode main .nav-tabs {
+  border-bottom-color: var(--flat-color-border);
+}
+
+body.dark-mode main .nav-tabs .nav-link {
+  background-color: var(--flat-color-surface-muted);
+  border-color: var(--flat-color-border);
+  color: var(--flat-color-text-muted);
+}
+
+body.dark-mode main .nav-tabs .nav-link:is(:hover, :focus-visible) {
+  border-color: var(--flat-color-border);
+  color: var(--flat-color-text);
+}
+
+body.dark-mode main .nav-tabs .nav-link.active {
+  background-color: var(--flat-color-surface-raised);
+  border-color: var(--flat-color-border) var(--flat-color-border) var(--flat-color-surface-raised);
+  color: var(--flat-color-text);
+}
+
+/* Status messages: flat_browser_overrides.css sets their light colours with
+   !important. */
+body.dark-mode main .alert-success {
+  --flat-alert-text-color: var(--flat-color-success);
+  background-color: var(--flat-color-success-bg) !important;
+  border-left-color: var(--flat-color-success) !important;
+  color: var(--flat-color-success) !important;
+}
+
+body.dark-mode main .alert-warning {
+  --flat-alert-text-color: var(--flat-color-warning);
+  background-color: var(--flat-color-warning-bg) !important;
+  border-left-color: var(--flat-color-warning) !important;
+  color: var(--flat-color-warning) !important;
+}
+
+body.dark-mode main .alert-danger {
+  --flat-alert-text-color: var(--flat-color-danger);
+  background-color: var(--flat-color-danger-bg) !important;
+  border-left-color: var(--flat-color-danger) !important;
+  color: var(--flat-color-danger) !important;
+}
+
+body.dark-mode main .alert-info {
+  --flat-alert-text-color: var(--flat-color-info);
+  background-color: var(--flat-color-info-bg) !important;
+  border-left-color: var(--flat-color-info) !important;
+  color: var(--flat-color-info) !important;
 }

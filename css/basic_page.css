@@ -1,0 +1,37 @@
+/*
+ * Basic pages (templates/content/node--page--full.html.twig): the full width
+ * of the window with a margin on either side that grows with the window, up to
+ * 200px, and the body text of the front page text (front_page.css). The title
+ * is styled with the page titles in headings.css.
+ */
+.basic-page {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 1.25rem clamp(1.25rem, 10vw, 200px) 2.5rem;
+}
+
+.basic-page__content .field--name-body {
+  color: var(--flat-color-text-subtle, #4b5563);
+}
+
+.basic-page__content .field--name-body :is(h2, h3, h4, h5, h6) {
+  margin-block: 1.75rem 0.5rem;
+  color: var(--flat-color-text, #2a3340);
+}
+
+.basic-page__content .field--name-body h2 {
+  font-size: 1.35rem;
+}
+
+.basic-page__content .field--name-body :is(p, li) {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.basic-page__content .field--name-body li {
+  margin-block-end: 0.35rem;
+}
+
+.basic-page__content .field--name-body > :last-child {
+  margin-block-end: 0;
+}

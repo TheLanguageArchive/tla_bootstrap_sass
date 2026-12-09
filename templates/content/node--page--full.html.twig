@@ -1,0 +1,35 @@
+{#
+/**
+ * @file
+ * A Basic page on its own page.
+ *
+ * The page title block is hidden on /node/* (archive objects show their own
+ * heading), so a Basic page prints its title here, styled like the page title
+ * (css/headings.css). The page is a centred column like the front page; see
+ * css/basic_page.css. It follows the light/dark choice of the front pages and
+ * the collection browser (dark-mode library). The themes built on this one use
+ * it too.
+ */
+#}
+{{ attach_library('tla_bootstrap_sass/basic-page') }}
+{{ attach_library('tla_bootstrap_sass/dark-mode') }}
+{%
+  set classes = [
+    'node',
+    'node--type-page',
+    'node--view-mode-full',
+    'basic-page',
+    not node.isPublished() ? 'node--unpublished',
+    'clearfix',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  <header class="basic-page__header">
+    {{ title_prefix }}
+    <h1{{ title_attributes.addClass('basic-page__title') }}>{{ label }}</h1>
+    {{ title_suffix }}
+  </header>
+  <div{{ content_attributes.addClass('node__content', 'basic-page__content', 'clearfix') }}>
+    {{ content }}
+  </div>
+</article>

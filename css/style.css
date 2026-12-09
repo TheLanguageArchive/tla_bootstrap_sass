@@ -10242,7 +10242,8 @@ nav.tabs ul .nav-item.active a {
   margin-left: auto;
 }
 
-.page-user-login #block-tla-bootstrap-sass-pagetitle h1.title {
+.page-user-login #block-tla-bootstrap-sass-pagetitle h1.title,
+body:has(.flat-tfa-card) #block-tla-bootstrap-sass-pagetitle h1.title {
   margin-top: 2rem;
   margin-bottom: 1.5rem;
   font-size: 24px;

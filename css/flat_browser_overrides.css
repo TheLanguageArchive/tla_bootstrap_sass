@@ -522,6 +522,15 @@ header#header .container {
   border-radius: 4px !important;
 }
 
+/* Links in a message take its text colour. style.css makes them white, for the
+   solid red messages it used to have, which left them almost invisible on the
+   light backgrounds above. */
+.alert a,
+.alert a:hover {
+  color: var(--flat-alert-text-color, inherit) !important;
+  text-decoration: underline;
+}
+
 /* Keep selected native radio controls visible on the dark site theme. */
 body.dark-mode input[type="radio"],
 html[data-bs-theme="dark"] input[type="radio"] {

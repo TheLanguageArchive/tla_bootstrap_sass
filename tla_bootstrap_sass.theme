@@ -228,7 +228,34 @@ function tla_bootstrap_sass_preprocess_page(array &$variables): void
       $variables['front_title'] = $node->label();
     }
   }
+
+  // The login, password and two-factor pages follow the light/dark choice made
+  // on the front page or in the collection browser (see js/dark_mode.js). They
+  // have no switch of their own.
+  if (in_array(\Drupal::routeMatch()->getRouteName(), TLA_BOOTSTRAP_SASS_ACCOUNT_ROUTES, TRUE)) {
+    $variables['#attached']['library'][] = 'tla_bootstrap_sass/dark-mode';
+  }
 }
+
+/**
+ * The login, password and two-factor pages, which follow the dark mode choice.
+ */
+const TLA_BOOTSTRAP_SASS_ACCOUNT_ROUTES = [
+  'user.login',
+  'user.register',
+  'user.pass',
+  'user.reset',
+  'user.reset.form',
+  'user.reset.login',
+  'tfa.entry',
+  'tfa.login',
+  'tfa.overview',
+  'tfa.validation.setup',
+  'tfa.plugin.reset',
+  'tfa.disable',
+  'flat_account_security.setup_link',
+  'flat_account_security.authenticator_help',
+];
 
 /**
  * Builds the content of the archive footer.
