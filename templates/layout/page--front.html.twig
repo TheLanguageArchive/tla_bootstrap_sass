@@ -157,13 +157,9 @@
                     {{ page.breadcrumb }}
                     <div class="row row-offcanvas row-offcanvas-left clearfix">
                       <main{{ content_attributes }}>
-                        {# The front page node's title. The page title block is hidden on nodes, so
-                           it is printed here; nothing when the front page is not a node. The
-                           light/dark switch sits at the right end of the same row. #}
+                        {# The light/dark switch. The front page node (a Basic page) prints its own
+                           title, in the content below. #}
                         <div class="front-page__head">
-                          {% if front_title %}
-                          <h1 class="front-page__title">{{ front_title }}</h1>
-                          {% endif %}
                           {% include '@tla_bootstrap_sass/layout/dark-mode-toggle.html.twig' %}
                         </div>
                         <section class="section front-page__content">

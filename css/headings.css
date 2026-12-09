@@ -31,7 +31,7 @@
   --flat-heading-rule-2: #bae6fd;
 }
 
-:is(#block-tla-bootstrap-sass-pagetitle h1, h1.front-page__title, h1.basic-page__title) {
+:is(#block-tla-bootstrap-sass-pagetitle h1, h1.basic-page__title) {
   margin: 0.25rem 0 1.25rem;
   font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
   font-weight: 700;
@@ -41,7 +41,7 @@
 }
 
 /* The bar. */
-:is(#block-tla-bootstrap-sass-pagetitle h1, h1.front-page__title, h1.basic-page__title)::after {
+:is(#block-tla-bootstrap-sass-pagetitle h1, h1.basic-page__title)::after {
   content: "";
   display: block;
   inline-size: 3.5rem;

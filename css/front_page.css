@@ -12,31 +12,16 @@
  * hover shadow needs a dark variant, below.
  */
 
-/* The row with the page title and the light/dark switch
-   (templates/layout/dark-mode-toggle.html.twig): the title takes the room, the
-   switch sits at the right end, level with the first line of the title. The
-   script hides the switch where the page has the collection browser's own, and
-   then the row is empty. */
+/* The row with the light/dark switch (templates/layout/dark-mode-toggle.html.twig),
+   at the right end. The script hides the switch where the page has the
+   collection browser's own, and then the row is empty. */
 .front-container .front-page__head {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
+  justify-content: flex-end;
 }
 
-.front-container .front-page__head > .front-page__title {
-  flex: 1;
-  min-inline-size: 0;
-}
-
-.front-container .front-page__head > .front-theme-toggle {
-  margin-block-start: 0.25rem;
-}
-
-/* A front page without a title (it is not a node) keeps the switch off the
-   content below it. */
-.front-container .front-page__head:not(:has(.front-page__title)) > .front-theme-toggle:not([hidden]) {
-  margin-block-end: 1.25rem;
+.front-container .front-page__head > .front-theme-toggle:not([hidden]) {
+  margin-block-end: 0.25rem;
 }
 
 /* The front page node (Site information, front page): the text above the
@@ -45,6 +30,13 @@
    the full width of <main>. */
 .front-container .front-page__content .node {
   margin-block-end: 2rem;
+}
+
+/* The front page node is a Basic page, which prints its own title (see
+   headings.css) and has side margins (basic_page.css). The front page sets
+   the margins itself. */
+.front-container .front-page__content .basic-page {
+  padding: 0;
 }
 
 /* The text colour is set on the whole body, not only on p and li, so a text in

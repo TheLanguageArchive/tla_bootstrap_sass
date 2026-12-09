@@ -65,13 +65,13 @@ card is only as tall as its own content: a card without a description has no
 room reserved for one. Pictures are 16:9 and at most 12rem high. The grid is
 three columns on the 1084px page, two on tablets and one on phones.
 
-When the site's front page (Site information) is a node, `page--front.html.twig`
-prints its title as the page heading above the content, and the node's body
-comes with `page.content`. The page title block is hidden on every node page,
-because the collection browser prints its own title there, so
-`tla_bootstrap_sass_preprocess_page()` gives the template the title as
-`front_title` (empty when the front page is not a node). The MPI theme's front
-page template prints it the same way.
+When the site's front page (Site information) is a node, it is a Basic page, and
+`templates/content/node--page--full.html.twig` prints its title as the page
+heading and its body below it, like any Basic page. `page--front.html.twig` only
+adds the light/dark switch above it (and the MPI theme's front page template
+does the same). The page title block is hidden on every node page, because the
+collection browser prints its own title there, which is why the node template
+prints the title.
 
 ### Dark mode of the front pages
 
@@ -128,7 +128,7 @@ its own) and for the collection browser, whose wrapper in flat_browser names a
 system-ui stack of its own. To change the font, change `--flat-font-sans` once.
 
 `css/headings.css` (in `global-styling`) sets the title of a page: the page title
-block and the node set as the front page (`h1.front-page__title`). It is 36px at
+block and Basic pages, including the one set as the front page (`h1.basic-page__title`). It is 36px at
 full width (`clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem)`), weight 700, in the text
 colour of the design tokens, with a 3.5rem bar under it: the first 70% in
 `--flat-heading-rule-1`, the last 30% in `--flat-heading-rule-2`. A theme built on
