@@ -99,11 +99,11 @@
             {% endif %}
               {{ page.header }}
               {% if page.primary_menu or page.header_form %}
-                <button class="navbar-toggler collapsed" type="button" data-bs-toggle="{{ navbar_collapse_btn_data }}" data-bs-target="#CollapsingNavbar" aria-controls="CollapsingNavbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <button class="navbar-toggler collapsed" type="button" data-bs-toggle="{{ navbar_collapse_btn_data }}" data-bs-target="#CollapsingNavbar" aria-controls="CollapsingNavbar" aria-expanded="false" aria-label="{{ 'Toggle navigation'|t }}"><span class="navbar-toggler-icon"></span></button>
                 <div class="{{ navbar_collapse_class }}" id="CollapsingNavbar">
                   {% if navbar_offcanvas %}
                     <div class="offcanvas-header">
-                      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="{{ 'Close'|t }}"></button>
                     </div>
                     <div class="offcanvas-body">
                   {% endif %}
@@ -119,7 +119,7 @@
                 </div>
               {% endif %}
               {% if sidebar_collapse %}
-                <button class="navbar-toggler navbar-toggler-left collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#CollapsingLeft" aria-controls="CollapsingLeft" aria-expanded="false" aria-label="Toggle navigation"></button>
+                <button class="navbar-toggler navbar-toggler-left collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#CollapsingLeft" aria-controls="CollapsingLeft" aria-expanded="false" aria-label="{{ 'Toggle navigation'|t }}"></button>
               {% endif %}
             {% if container_navbar %}
             </div>
@@ -158,7 +158,7 @@
             {% endif %}
               <main{{ content_attributes }}>
                 <section class="section">
-                  <a href="#main-content" aria-label="Main content" id="main-content" tabindex="-1"></a>
+                  <a href="#main-content" aria-label="{{ 'Main content'|t }}" id="main-content" tabindex="-1"></a>
                   {{ page.content }}
                 </section>
               </main>

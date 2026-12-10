@@ -92,7 +92,7 @@ function tla_bootstrap_sass_form_alter(array &$form, \Drupal\Core\Form\FormState
     // Check for the specific form element by name.
     if (isset($form['search-textfield'])) {
       // Add your attribute to the form element.
-      $form['search-textfield']['#attributes']['aria-label'] = 'Enter search term';
+      $form['search-textfield']['#attributes']['aria-label'] = (string) t('Enter search term');
     }
   }
 }
@@ -106,6 +106,7 @@ function tla_bootstrap_sass_form_alter(array &$form, \Drupal\Core\Form\FormState
 function tla_bootstrap_sass_form_user_login_form_alter(array &$form, FormStateInterface $form_state): void
 {
     if (isset($form['flat_shib_auth_local_login'])) {
+        tla_bootstrap_sass_login_form_messages($form['flat_shib_auth_local_login']);
         return;
     }
 
@@ -179,7 +180,30 @@ function tla_bootstrap_sass_form_user_login_form_alter(array &$form, FormStateIn
     ];
 
     $form['flat_shib_auth_local_login'] = $local_login;
+    tla_bootstrap_sass_login_form_messages($form['flat_shib_auth_local_login']);
+}
 
+/**
+ * Shows the messages of the login page in the local login panel.
+ *
+ * Right below the username and password, above the Log in button, where the
+ * user looks after submitting (a wrong password, a two-factor setup link sent).
+ * Only on the login page: a login form elsewhere (a block) must not take the
+ * messages of the page it is on. The page's own messages block is left out on
+ * that page; see tla_bootstrap_sass_preprocess_page().
+ */
+function tla_bootstrap_sass_login_form_messages(array &$panel): void
+{
+    if (\Drupal::routeMatch()->getRouteName() !== 'user.login') {
+        return;
+    }
+    $panel['messages'] = [
+        '#type' => 'container',
+        '#attributes' => ['class' => ['flat-login-panel__messages']],
+        // After name and pass (0), before the Log in button (actions: 100).
+        '#weight' => 50,
+        'status' => ['#type' => 'status_messages'],
+    ];
 }
 
 /**
@@ -217,6 +241,24 @@ function tla_bootstrap_sass_preprocess_page(array &$variables): void
 {
   $variables['archive_footer'] = tla_bootstrap_sass_archive_footer();
 
+  // On the login page the messages are shown in the login panel, below the
+  // username and password (tla_bootstrap_sass_login_form_messages()).
+  // Blocks are still placeholders here, keyed by their block configuration ID.
+  if (\Drupal::routeMatch()->getRouteName() === 'user.login') {
+    $blocks = \Drupal::entityTypeManager()->getStorage('block');
+    foreach (\Drupal\Core\Render\Element::children($variables['page']) as $region) {
+      if (!is_array($variables['page'][$region])) {
+        continue;
+      }
+      foreach (\Drupal\Core\Render\Element::children($variables['page'][$region]) as $key) {
+        $block = is_string($key) ? $blocks->load($key) : NULL;
+        if ($block && $block->getPluginId() === 'system_messages_block') {
+          unset($variables['page'][$region][$key]);
+        }
+      }
+    }
+  }
+
   // The login, password and two-factor pages follow the light/dark choice made
   // on the front page or in the collection browser (see js/dark_mode.js). They
   // have no switch of their own.
@@ -226,10 +268,36 @@ function tla_bootstrap_sass_preprocess_page(array &$variables): void
 }
 
 /**
+ * Pages with one short form, shown as a centred card instead of the full width
+ * of the window: the logout confirmation and the two-factor code entry at login
+ * (the two-factor setup pages draw their own card, see flat_account_security).
+ */
+const TLA_BOOTSTRAP_SASS_NARROW_ROUTES = [
+  'user.logout.confirm',
+  'tfa.entry',
+  'tfa.login',
+];
+
+/**
+ * Implements hook_preprocess_html().
+ *
+ * Marks the pages of TLA_BOOTSTRAP_SASS_NARROW_ROUTES for css/style.css. A
+ * class from the route, not from the path: those paths hold user IDs and hashes.
+ */
+function tla_bootstrap_sass_preprocess_html(array &$variables): void
+{
+  if (in_array(\Drupal::routeMatch()->getRouteName(), TLA_BOOTSTRAP_SASS_NARROW_ROUTES, TRUE)) {
+    $variables['attributes']['class'][] = 'flat-narrow-page';
+  }
+  $variables['#cache']['contexts'][] = 'route';
+}
+
+/**
  * The login, password and two-factor pages, which follow the dark mode choice.
  */
 const TLA_BOOTSTRAP_SASS_ACCOUNT_ROUTES = [
   'user.login',
+  'user.logout.confirm',
   'user.register',
   'user.pass',
   'user.reset',
@@ -242,6 +310,7 @@ const TLA_BOOTSTRAP_SASS_ACCOUNT_ROUTES = [
   'tfa.plugin.reset',
   'tfa.disable',
   'flat_account_security.setup_link',
+  'flat_account_security.setup_complete',
   'flat_account_security.authenticator_help',
 ];
 
@@ -281,7 +350,7 @@ function tla_bootstrap_sass_archive_footer(array $overrides = []): array
       'Max Planck Institute for Psycholinguistics',
       'Wundtlaan 1',
       '6525XD Nijmegen',
-      'The Netherlands',
+      t('The Netherlands'),
     ],
     'links' => [
       ['title' => t('Mission'), 'path' => '/mission'],

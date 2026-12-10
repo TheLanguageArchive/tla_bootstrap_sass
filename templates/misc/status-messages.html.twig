@@ -66,13 +66,13 @@
 
 		<div aria-label="{{ status_headings[type] }}" {{ attributes|without('role', 'aria-label').addClass(classes).setAttribute('role', role[type]).setAttribute('data-drupal-selector', 'messages') }}>
 			{% if type == 'error' %}
-				<svg class="bi flex-shrink-0 me-4" role="img" fill="#ffffff" aria-label="Danger:"><use xlink:href="#exclamation-triangle-fill"/></svg>
+				<svg class="bi flex-shrink-0 me-4" role="img" fill="#ffffff" aria-label="{{ 'Danger:'|t }}"><use xlink:href="#exclamation-triangle-fill"/></svg>
 			{% elseif type == 'warning' %}
-				<svg class="bi flex-shrink-0 me-4" role="img" fill="#3c3c3c" aria-label="Warning:"><use xlink:href="#exclamation-triangle-fill"/></svg>
+				<svg class="bi flex-shrink-0 me-4" role="img" fill="#3c3c3c" aria-label="{{ 'Warning:'|t }}"><use xlink:href="#exclamation-triangle-fill"/></svg>
 			{% elseif type == 'status' %}
-				<svg class="bi flex-shrink-0 me-4" role="img" fill="#ffffff" aria-label="Success:"><use xlink:href="#check-circle-fill"/></svg>
+				<svg class="bi flex-shrink-0 me-4" role="img" fill="#ffffff" aria-label="{{ 'Success:'|t }}"><use xlink:href="#check-circle-fill"/></svg>
 			{% elseif type == 'info' %}
-				<svg class="bi flex-shrink-0 me-4" role="img" fill="#ffffff" aria-label="Warning:"><use xlink:href="#exclamation-triangle-fill"/></svg>
+				<svg class="bi flex-shrink-0 me-4" role="img" fill="#ffffff" aria-label="{{ 'Warning:'|t }}"><use xlink:href="#exclamation-triangle-fill"/></svg>
 			{% endif %}
 			<div>
 				<h2 id="{{ title_ids[type] }}" class="visually-hidden">
@@ -87,7 +87,7 @@
 					{% endif %}
 				{% endfor %}
 			</div>
-			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ 'Close'|t }}"></button>
 		</div>
 	{% endfor %}
 </div>

@@ -10268,6 +10268,61 @@ body:has(.flat-tfa-card) #block-tla-bootstrap-sass-pagetitle h1.title {
   max-width: 390px;
 }
 
+/* Pages with one short form (the logout confirmation, the two-factor code entry
+   at login): one centred card like the two-factor setup pages, not the full
+   width of the window. The class comes from tla_bootstrap_sass_preprocess_html(). */
+body.flat-narrow-page #main-wrapper {
+  padding-top: 2rem;
+}
+
+body.flat-narrow-page main#content {
+  flex: 0 0 auto;
+  width: calc(100% - 4rem);
+  max-width: 480px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+body.flat-narrow-page main#content .block-system-main-block {
+  box-sizing: border-box;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+}
+
+/* On these pages the title block sits inside the card's column already. The
+   #main-wrapper in the selector outranks the heading rules of the other pages. */
+body.flat-narrow-page #main-wrapper .block-page-title-block .content {
+  max-width: none;
+  margin-right: 0;
+  margin-left: 0;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+body.flat-narrow-page #main-wrapper .block-page-title-block h1.title {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 24px;
+}
+
+/* Buttons side by side, and no empty space under them inside the card. */
+body.flat-narrow-page main#content .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0;
+}
+
+body.flat-narrow-page main#content .block-system-main-block .content,
+body.flat-narrow-page main#content .block-system-main-block .content > :last-child,
+body.flat-narrow-page main#content .block-system-main-block form > :last-child {
+  margin-bottom: 0;
+}
+
 /* Account-related links are provided within the local-login panel. */
 .page-user-login nav.tabs {
   display: none;
@@ -10341,6 +10396,11 @@ body:has(.flat-tfa-card) #block-tla-bootstrap-sass-pagetitle h1.title {
   flex-direction: column;
   gap: 0.5rem;
   margin-top: 0.5rem;
+}
+
+/* Messages of the login page, between the password and the Log in button. */
+.page-user-login .flat-login-panel__messages .alert {
+  margin: 0.25rem 0 0.75rem;
 }
 
 .page-user-login .flat-login-panel--shibboleth p {

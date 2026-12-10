@@ -95,6 +95,12 @@ body.dark-mode .flat-login-panel {
   border-color: var(--flat-color-border);
 }
 
+/* The card of the logout confirmation and the two-factor code entry. */
+body.dark-mode.flat-narrow-page main#content .block-system-main-block {
+  background-color: var(--flat-color-surface-raised);
+  border-color: var(--flat-color-border);
+}
+
 /* The logos are dark on a transparent background: a light plate behind them. */
 body.dark-mode .flat-login-panel__branding {
   padding: 0.75rem;

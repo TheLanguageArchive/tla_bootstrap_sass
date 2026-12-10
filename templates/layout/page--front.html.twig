@@ -103,13 +103,13 @@
                         {% if page.primary_menu or page.header_form %}
                         <button class="navbar-toggler collapsed" type="button"
                           data-bs-toggle="{{ navbar_collapse_btn_data }}" data-bs-target="#CollapsingNavbar"
-                          aria-controls="CollapsingNavbar" aria-expanded="false" aria-label="Toggle navigation"><span
+                          aria-controls="CollapsingNavbar" aria-expanded="false" aria-label="{{ 'Toggle navigation'|t }}"><span
                             class="navbar-toggler-icon"></span></button>
                         <div class="{{ navbar_collapse_class }}" id="CollapsingNavbar">
                           {% if navbar_offcanvas %}
                           <div class="offcanvas-header">
                             <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
-                              aria-label="Close"></button>
+                              aria-label="{{ 'Close'|t }}"></button>
                           </div>
                           <div class="offcanvas-body">
                             {% endif %}
@@ -127,7 +127,7 @@
                         {% if sidebar_collapse %}
                         <button class="navbar-toggler navbar-toggler-left collapsed" type="button"
                           data-bs-toggle="collapse" data-bs-target="#CollapsingLeft" aria-controls="CollapsingLeft"
-                          aria-expanded="false" aria-label="Toggle navigation"></button>
+                          aria-expanded="false" aria-label="{{ 'Toggle navigation'|t }}"></button>
                         {% endif %}
                         {% if container_navbar %}
                       </div>
@@ -163,7 +163,7 @@
                           {% include '@tla_bootstrap_sass/layout/dark-mode-toggle.html.twig' %}
                         </div>
                         <section class="section front-page__content">
-                          <a href="#main-content" id="main-content" aria-label="Main content" tabindex="-1"></a>
+                          <a href="#main-content" id="main-content" aria-label="{{ 'Main content'|t }}" tabindex="-1"></a>
                           {{ page.content }}
                         </section>
                         {# Collection cards. Each card is one <article>; the title link is stretched over
